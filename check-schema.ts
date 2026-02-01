@@ -22,7 +22,7 @@ async function checkSchema() {
         await doc.validate();
         console.log("Validation Successful for 'image' type!");
     } catch (e) {
-        console.error("Validation Failed:", e.message);
+        console.error("Validation Failed:", e instanceof Error ? e.message : String(e));
     }
     process.exit();
 }
